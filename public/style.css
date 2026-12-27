@@ -49,3 +49,4 @@ body{background-image:radial-gradient(#0000000d 2px,transparent 2px);background-
 .cap{margin-left:auto;font-size:10px;max-width:80px;word-break:break-all}
 .poof{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;pointer-events:none;z-index:2;animation:poof .5s forwards}@keyframes poof{to{transform:scale(1.8);opacity:0}}
 .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:20;pointer-events:none}
+#bd:empty{display:none}
