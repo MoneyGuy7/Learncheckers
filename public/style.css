@@ -31,3 +31,21 @@ nav a{font-weight:700;padding:6px 12px;border-radius:99px;border:3px solid trans
 #msg:not(:empty){font-size:17px}.btn:active{transform:translateY(3px)}:focus-visible{outline:4px solid #1565ff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 nav{flex-wrap:wrap}input{font:inherit;width:100%;padding:12px;border:3px solid var(--k);border-radius:14px;margin-bottom:12px}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;flex-wrap:nowrap;gap:0;border:0;border-top:3px solid var(--k);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;text-align:center;font-size:10px;padding:4px 0;border-radius:12px}nav i{display:block;font-style:normal;font-size:20px}
+main{padding-bottom:100px}
+@media(min-width:900px){nav{top:0;right:auto;width:200px;flex-direction:column;justify-content:flex-start;gap:8px;padding:24px 14px;border-top:0;border-right:3px solid var(--k)}
+nav a{flex:none;text-align:left;font-size:17px;padding:10px 14px}nav i{display:inline;margin-right:10px}
+body{padding-left:200px}main{max-width:1000px;padding:28px 36px}#bd{max-width:560px}
+.play{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:28px;align-items:start}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:3px solid var(--k)}.mini .p{font-size:10px;border-width:2px;box-shadow:none}
+article h2{font-size:24px}article li{margin-bottom:6px}
+body{background-image:radial-gradient(#0000000d 2px,transparent 2px);background-size:22px 22px}
+.sq{background:var(--sql)}.sq.d{background:var(--sqd)}.sq.s{background:#f6d43c}
+.p{animation:none;inset:9%;background:radial-gradient(circle at 35% 30%,#ff9a9d,#e0383e 55%,#a3141b);box-shadow:0 4px 0 #111}
+.p.b{background:radial-gradient(circle at 35% 30%,#777,#333 55%,#111)}.p:after{inset:18%;border-color:#fff5}
+.pbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-height:40px;max-width:560px}.face{width:56px;height:56px;flex:none}.card .face{width:76px;height:76px}
+.say:not(:empty){background:#fff;border:3px solid var(--k);border-radius:4px 16px 16px;padding:6px 12px;margin-top:2px}
+.cap{margin-left:auto;font-size:10px;max-width:80px;word-break:break-all}
+.poof{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;pointer-events:none;z-index:2;animation:poof .5s forwards}@keyframes poof{to{transform:scale(1.8);opacity:0}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:20;pointer-events:none}
