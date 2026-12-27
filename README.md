@@ -1,5 +1,15 @@
 # King Me!
-1. Put these files in a GitHub repo, keeping the folders.
-2. In Cloudflare, create a Worker from that repo (deploy command: npx wrangler deploy).
-   Or run `npx wrangler deploy` in this folder.
-The database is created automatically on first deploy. To test locally: `npx wrangler dev`.
+Files:
+
+    wrangler.jsonc
+    README.md
+    src/worker.js
+    public/index.html
+    public/style.css
+    public/app.js
+    public/engine.js
+    public/fx.js
+    public/rules.html
+    public/strategy.html
+
+Deploy from GitHub in Cloudflare with `npx wrangler deploy`. Test locally with `npx wrangler dev`.
