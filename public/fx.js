@@ -25,10 +25,10 @@ export function prefs(host){host.insertAdjacentHTML('beforeend',`<p><button clas
 function beep(...f){if(pref.mute)return;try{ac??=new AudioContext();ac.resume();f.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch(e){}}
 let bubble=null,who=null;
 function talk(i,mood){if(!who||!bubble?.isConnected)return;const l=SAY[who][i].split('|');bubble.querySelector('.say').textContent=l[Math.random()*l.length|0];bubble.querySelector('.who').innerHTML=face(who,mood)}
-export function frame(G,el){const now=G.b.slice(),old=el.seen;el.seen=now;
- if(!old&&(G.bot||G.vs)){who=G.bot||null;const w=document.createElement('div');el.replaceWith(w);w.append(el);
+export function frame(G,el){const now=G.b.slice(),key=G.bot||G.vs,fresh=key&&(el.vs!==key||(el.done&&!G.over)),old=fresh?null:el.seen;el.seen=now;el.done=!!G.over;
+ if(fresh){el.vs=key;who=G.bot||null;let w=el.parentNode;if(w.className!='stage'){w=document.createElement('div');w.className='stage';el.replaceWith(w);w.append(el)}w.querySelectorAll('.pbar').forEach(x=>x.remove());
   w.insertAdjacentHTML('afterbegin',`<div class="pbar"><span class="who">${who?face(who):'🙂'}</span><div><b></b><div class="say"></div></div><span class="cap"></span></div>`);w.insertAdjacentHTML('beforeend','<div class="pbar"><b>You</b><span class="cap"></span></div>');
-  bubble=w.firstChild;bubble.querySelector('b').textContent=who?BOTS[who].n:G.vs;talk(0)}
+  bubble=w.firstElementChild;bubble.querySelector('b').textContent=who?BOTS[who].n:G.vs;talk(0)}
  const bars=el.parentNode.querySelectorAll('.cap');if(bars.length==2){const left=s=>now.filter(p=>p*s>0).length;bars[0].textContent='●'.repeat(Math.max(0,12-left(1)));bars[1].textContent='●'.repeat(Math.max(0,12-left(-1)))}
  if(!old)return;const to=now.findIndex((p,i)=>p&&!old[i]);if(to<0)return;const side=Math.sign(now[to]),from=old.findIndex((p,i)=>p*side>0&&!now[i]);if(from<0)return;
  const took=old.map((p,i)=>p*side<0&&!now[i]?i:-1).filter(i=>i>=0),king=Math.abs(now[to])>Math.abs(old[from]),sq=el.children[to],a=el.children[from];
